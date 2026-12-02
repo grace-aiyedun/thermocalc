@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGTDYNAMICS ThermoCalc</title>
+    <link rel="stylesheet" href="Thermo_Layout.css">
+    <!-- Plotly draws the P-v and T-s diagrams (needs an internet connection) -->
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>AGTDYNAMICS Thermodynamic Calculator</h1>
+        <form id="calcForm">
+            <div class="input-grid">
+                <div class="input-group">
+                    <h3>Initial State (State 1)</h3>
+                    <label for="fluid">Working Fluid:</label>
+                    <select id="fluid" name="fluid" required>
+                        <option value="air">Air (Ideal Gas)</option>
+                        <option value="methane">Methane (Ideal Gas)</option>
+                        <option value="steam">Steam (Real Fluid)</option>
+                    </select>
+
+                    <label for="mass">Mass (kg):</label>
+                    <input type="number" id="mass" name="mass" value="1.0" step="any" min="0" required>
+
+                    <label for="P1">Initial Pressure P₁ (bar):</label>
+                    <input type="number" id="P1" name="P1" value="1.5" step="any" min="0" required>
+
+                    <label for="T1">Initial Temperature T₁ (°C):</label>
+                    <input type="number" id="T1" name="T1" value="27.0" step="any" required>
+
+                    <label for="V1">Initial Volume V₁ (m³) — optional:</label>
+                    <input type="number" id="V1" name="V1" value="" step="any" min="0" placeholder="Calculated from m, P₁, T₁">
+                    <p class="note">State 1 is fixed by m, P₁ and T₁ (or x), so V₁ is calculated. If you enter it, it is checked.</p>
+                </div>
+
+                <div class="input-group">
+                    <h3>Process Definition</h3>
+                    <label for="process">Process Type:</label>
+                    <select id="process" name="process" required>
+                        <option value="isothermal">Isothermal (T=const)</option>
+                        <option value="constant_pressure">Constant Pressure (P=const)</option>
+                        <option value="constant_volume">Constant Volume (V=const)</option>
+                        <option value="adiabatic">Adiabatic (Isentropic)</option>
+                        <option value="polytropic">Polytropic (PVⁿ=const)</option>
+                    </select>
+
+                    <div id="VfinalField">
+                        <label for="V_final">Final Volume V₂ (m³):</label>
+                        <input type="number" id="V_final" name="V_final" value="1.2" step="any" min="0">
+                    </div>
+
+                    <div id="polyField">
+                        <label for="poly_index">Polytropic Index (n):</label>
+                        <input type="number" id="poly_index" name="poly_index" value="1.25" step="any">
+                    </div>
+
+                    <div id="P2Field">
+                        <label for="P2">Final Pressure P₂ (bar):</label>
+                        <input type="number" id="P2" name="P2" value="" step="any" min="0" placeholder="Default: 2.5 × P₁">
+                    </div>
+                </div>
+
+                <div class="input-group" id="steamGroup">
+                    <h3>Steam Inputs</h3>
+                    <p class="note">Optional. Use the dryness fraction for wet steam — T₁ is then ignored and set to the saturation temperature.</p>
+
+                    <label for="dryness_fraction">Dryness Fraction (x) [0 to 1]:</label>
+                    <input type="number" id="dryness_fraction" name="dryness_fraction" value="" step="any" min="0" max="1">
+                </div>
+            </div>
+
+            <button type="submit" id="calculateBtn">Calculate Thermodynamic Process</button>
+        </form>
+
+        <div id="statusMessage">Awaiting Calculation...</div>
+
+        <div id="plots" class="result-section" style="display:none;">
+            <div id="pvPlot" class="plot"></div>
+            <div id="tsPlot" class="plot"></div>
+        </div>
+
+        <div id="results-container">
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
